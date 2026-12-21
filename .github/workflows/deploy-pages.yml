@@ -1,0 +1,77 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main] # code changes redeploy the site
+    # NOTE: pushes to the `data` branch made by the collector's GITHUB_TOKEN do
+    # not trigger workflows (GitHub rule) — collect.yml dispatches this
+    # workflow explicitly after each data push. A hourly fallback schedule
+    # below catches anything missed.
+  schedule:
+    - cron: "35 * * * *" # hourly at :35 UTC, after the collector's :07 run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Fetch data branch snapshots (if the branch exists)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --quiet --depth 1 --branch data \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            store || echo "no data branch yet — placeholder snapshots will be used"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Copy data snapshots into the site
+        run: |
+          mkdir -p repo/web/static/data
+          if [ -d store/snapshots ]; then
+            cp -r store/snapshots/. repo/web/static/data/
+            echo "copied snapshots from the data branch"
+          else
+            echo "no snapshots yet — using the placeholder data committed on main"
+          fi
+
+      - name: Build site
+        working-directory: repo/web
+        env:
+          REPO_FULL: ${{ github.repository }}
+        run: |
+          REPO_NAME="${REPO_FULL##*/}"
+          if [[ "$REPO_NAME" == *.github.io ]]; then BASE_PATH=""; else BASE_PATH="/$REPO_NAME"; fi
+          echo "BASE_PATH=$BASE_PATH"
+          npm install --no-audit --no-fund
+          BASE_PATH="$BASE_PATH" npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: repo/web/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

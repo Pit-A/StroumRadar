@@ -1,0 +1,13 @@
+{
+  "_comment": "ENTSO-E Transparency Platform query parameters. Base URL: https://web-api.tp.entsoe.eu/api — auth via securityToken query parameter. Verified 2026-12-21 against entsoe-py (EnergieID/entsoe-py), which mirrors the official ENTSO-E Web API guide.",
+  "document_types": {
+    "day_ahead_price": "A44",
+    "actual_generation_per_type": "A75",
+    "physical_cross_border_flow": "A11"
+  },
+  "process_types": {
+    "realised": "A16"
+  },
+  "chunk_days": 7,
+  "pause_seconds_between_calls": 1
+}

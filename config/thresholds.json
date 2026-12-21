@@ -1,0 +1,14 @@
+{
+  "_comment": "Traffic-light thresholds. PLACEHOLDER VALUES — editorial decision, see docs/decisions.md and docs/methodology.md. CO2 bands are absolute gCO2eq/kWh. Price bands use percentiles of the trailing DE-LU day-ahead distribution once >= min_history_days of history exist, otherwise the fallback absolute bands (EUR/MWh).",
+  "co2": {
+    "clean_max": 100,
+    "moderate_max": 300
+  },
+  "price": {
+    "cheap_percentile": 33,
+    "expensive_percentile": 67,
+    "min_history_days": 30,
+    "fallback_cheap_max": 60,
+    "fallback_expensive_min": 120
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_comment": "Lifecycle emission factors in gCO2eq/kWh. PLACEHOLDER VALUES pending the open methodology decision (docs/decisions.md, docs/methodology.md). Defaults are IPCC AR5 (2014) WGIII Annex III Table A.III.2 median lifecycle estimates; oil, lignite, peat, waste, geothermal and 'other' are approximations. Refine before publishing CO2 numbers.",
+  "source": "IPCC AR5 WGIII Annex III (2014) medians; approximations marked in docs/methodology.md",
+  "factors": {
+    "biomass": 230,
+    "coal": 820,
+    "lignite": 1000,
+    "gas": 490,
+    "oil": 650,
+    "peat": 900,
+    "geothermal": 38,
+    "hydro": 24,
+    "hydro_pumped_storage": 24,
+    "nuclear": 12,
+    "solar": 48,
+    "waste": 300,
+    "wind": 11,
+    "wind_offshore": 12,
+    "other_renewable": 30,
+    "other": 500
+  },
+  "notes": {
+    "hydro_pumped_storage": "OPEN DECISION: Vianden pumped storage is counted here with the hydro factor when generating. The alternative (attribute the pumping mix to it) is documented in docs/methodology.md."
+  }
+}

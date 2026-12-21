@@ -1,0 +1,12 @@
+{
+  "placeholder": true,
+  "message": "Waiting for the first data collection. Run the collector locally (see README → Quickstart) or wait for the hourly GitHub Actions schedule.",
+  "generated_at": null,
+  "demo": false,
+  "price": null,
+  "co2_intensity": null,
+  "verdict": { "cleanliness": "unknown", "price_level": "unknown" },
+  "thresholds": null,
+  "best_hours": [],
+  "data_age_minutes": null
+}

@@ -1,0 +1,17 @@
+{
+  "_comment": "ENTSO-E EIC area codes. Verified 2026-12-21 against the official EIC list (https://eepublicdownloads.entsoe.eu/eic-codes-csv/Y_eiccodes.csv) and entsoe-py mappings. Re-verify (docs/data-sources.md) if a query returns no data.",
+  "bidding_zones": {
+    "DE-LU": "10Y1001A1001A82H"
+  },
+  "control_areas": {
+    "LU": "10YLU-CEGEDEL-NQ",
+    "DE": "10Y1001A1001A83F",
+    "FR": "10YFR-RTE------C",
+    "BE": "10YBE----------2"
+  },
+  "flows": {
+    "DE>LU": { "from": "10Y1001A1001A83F", "to": "10YLU-CEGEDEL-NQ" },
+    "FR>LU": { "from": "10YFR-RTE------C", "to": "10YLU-CEGEDEL-NQ" },
+    "BE>LU": { "from": "10YBE----------2", "to": "10YLU-CEGEDEL-NQ" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "StroumRadar",
+  "short_name": "StroumRadar",
+  "description": "Real-time view of how clean and how cheap Luxembourg's electricity is.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#0b5d3b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

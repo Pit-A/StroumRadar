@@ -1,0 +1,20 @@
+# Local working stores (checkouts of the `data` branch) — never commit these
+# (anchored to the repo root so web/static/data/ placeholders stay tracked)
+/store/
+/data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Node / SvelteKit
+web/node_modules/
+web/build/
+web/.svelte-kit/
+
+# Local database builds
+stroumradar.db
+*.db-journal
+
+# Secrets — the ENTSO-E token lives here locally, in GitHub Actions secrets on CI
+.env
