@@ -1,5 +1,5 @@
 {
-  "_comment": "ENTSO-E psrType -> StroumRadar fuel key. psrType list verified 2026-12-21 against the ENTSO-E Web API guide (via entsoe-py PSRTYPE_MAPPINGS). Fuel keys map to config/emission_factors.json. Note: B10 is hydro PUMPED storage (Vianden), B16 is solar, B19 is wind onshore.",
+  "_comment": "ENTSO-E psrType -> StroumRadar fuel key. psrType list verified 2026-12-21 against the ENTSO-E Web API guide (via entsoe-py PSRTYPE_MAPPINGS). Fuel keys map to config/emission_factors.json. Note: B10 is hydro PUMPED storage (Vianden), B16 is solar, B19 is wind onshore. B11/B12 are split into separate fuels (hydro_run_of_river / hydro_reservoir) so their series never collide in one slug.",
   "B01": "biomass",
   "B02": "lignite",
   "B03": "gas",
@@ -10,8 +10,8 @@
   "B08": "peat",
   "B09": "geothermal",
   "B10": "hydro_pumped_storage",
-  "B11": "hydro",
-  "B12": "hydro",
+  "B11": "hydro_run_of_river",
+  "B12": "hydro_reservoir",
   "B13": "other",
   "B14": "nuclear",
   "B15": "other_renewable",

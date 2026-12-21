@@ -13,6 +13,8 @@
 | Redeploy on data push | explicit `gh workflow run` + hourly `:35` fallback | pushes with `GITHUB_TOKEN` don't trigger workflows |
 | Demo mode | seeded synthetic data; never pushes | test the pipeline without a token |
 | ENTSO-E codes | verified 2026-12-21 against official EIC CSV + entsoe-py | see docs/data-sources.md |
+| Second source | `public_lu.py` fetches data.public.lu (Creos) daily XML — no token needed | real LU data before ENTSO-E approval; both flow directions; 15-min resolution |
+| Hydro subtypes | B11/B12 mapped to separate fuels (run_of_river / reservoir) | found via real data: shared slug caused overwrites |
 
 ## Open (settle before publishing numbers)
 
@@ -28,6 +30,10 @@
 | 8 | Map vs dashboard | `web/` | dashboard only — a commune choropleth would imply spatial variation that doesn't exist; a LU-vs-neighbours comparison would be honest |
 | 9 | Backfill depth | workflow dispatch | none yet |
 | 10 | Validation target vs electricityMap open data | `docs/methodology.md` §6 | not started |
+| 11 | Source preference where ENTSO-E and data.public.lu overlap (LU generation/flows) | config + workflows | last writer wins per timestamp today; recommend data.public.lu authoritative for LU |
+| 12 | Where Creos publishes Vianden pumped storage (B10) | docs/data-sources.md | not in the daily generation file checked 2026-12-21 |
+| 13 | FR border flows on data.public.lu | `public_lu.py` | not present in resources checked 2026-12-21 (DE/BE only) |
+| 14 | Wire `public_lu.py` into the hourly Actions workflow | `.github/workflows/collect.yml` | local-only for now; proposed so real LU data reaches the live site pre-token |
 
 ## Revisit triggers
 

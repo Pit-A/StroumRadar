@@ -10,6 +10,8 @@
     "peat": 900,
     "geothermal": 38,
     "hydro": 24,
+    "hydro_run_of_river": 24,
+    "hydro_reservoir": 24,
     "hydro_pumped_storage": 24,
     "nuclear": 12,
     "solar": 48,

@@ -47,6 +47,10 @@ python scripts/build_db.py --store ./store --out ./stroumradar.db
 cd web && npm install && npm run dev
 ```
 
+Real Luxembourg data without any token (Creos open data, daily files):
+`python scripts/collector/public_lu.py --store ./store --days 2` — see
+[docs/data-sources.md](docs/data-sources.md).
+
 `./store` and `*.db` are gitignored. **Never point `--demo` at a real
 data-branch checkout** — demo data is synthetic (demo runs in Actions never push).
 
@@ -75,7 +79,7 @@ datasets — see [docs/data-sources.md](docs/data-sources.md).
 ├── config/                EIC area codes, emission factors, thresholds (PLACEHOLDERS)
 ├── docs/                  methodology · data sources · API contract · decisions · queries
 ├── scripts/
-│   ├── collector/         collect.py · entsoe.py · blend.py · store.py · demo.py
+│   ├── collector/         collect.py · public_lu.py · entsoe.py · blend.py · store.py · demo.py
 │   └── build_db.py        data branch → SQLite (full history)
 ├── web/                   SvelteKit static PWA (adapter-static)
 └── docs/PROJECT-NOTES.md  original project notes & roadmap
