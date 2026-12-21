@@ -1,0 +1,26 @@
+{
+  "price": null,
+  "co2_intensity": {
+    "ts": "2026-12-20T22:45:00Z",
+    "value": 211.0,
+    "unit": "gCO2eq/kWh",
+    "flags": [
+      "partial"
+    ]
+  },
+  "verdict": {
+    "cleanliness": "moderate",
+    "price_level": "unknown"
+  },
+  "thresholds": {
+    "co2_clean_max": 100,
+    "co2_moderate_max": 300,
+    "price_basis": "fallback absolute bands (insufficient price history)",
+    "price_cheap_max": 60,
+    "price_expensive_min": 120
+  },
+  "best_hours": [],
+  "data_age_minutes": 1335,
+  "generated_at": "2026-12-21T21:00:00Z",
+  "demo": false
+}
