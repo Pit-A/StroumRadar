@@ -67,6 +67,9 @@ data-branch checkout** — demo data is synthetic (demo runs in Actions never pu
    `demo=true` first to watch the pipeline work (it never pushes). The first
    real run creates the `data` branch; each data push redeploys the site.
 6. Later runs are automatic: collector hourly at `:07` UTC, deploy fallback at `:35`.
+   Each run collects data.public.lu (no token needed) and ENTSO-E once the
+   `ENTSOE_TOKEN` secret exists — until then the ENTSO-E step is skipped and
+   the site shows real LU generation/flows data with price still empty.
 
 Backfill history: Actions → "Collect data" → Run workflow with `start` / `end`
 (e.g. `2024-01-01` / `2024-02-01`). ENTSO-E coverage starts ~2015 for some

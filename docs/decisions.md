@@ -15,6 +15,7 @@
 | ENTSO-E codes | verified 2026-12-21 against official EIC CSV + entsoe-py | see docs/data-sources.md |
 | Second source | `public_lu.py` fetches data.public.lu (Creos) daily XML — no token needed | real LU data before ENTSO-E approval; both flow directions; 15-min resolution |
 | Hydro subtypes | B11/B12 mapped to separate fuels (run_of_river / reservoir) | found via real data: shared slug caused overwrites |
+| CI wiring | `collect.yml` runs `public_lu.py` every run (no token) + ENTSO-E once the secret exists | real LU data live before ENTSO-E approval (done 2026-12-21) |
 
 ## Open (settle before publishing numbers)
 
@@ -33,7 +34,7 @@
 | 11 | Source preference where ENTSO-E and data.public.lu overlap (LU generation/flows) | config + workflows | last writer wins per timestamp today; recommend data.public.lu authoritative for LU |
 | 12 | Where Creos publishes Vianden pumped storage (B10) | docs/data-sources.md | not in the daily generation file checked 2026-12-21 |
 | 13 | FR border flows on data.public.lu | `public_lu.py` | not present in resources checked 2026-12-21 (DE/BE only) |
-| 14 | Wire `public_lu.py` into the hourly Actions workflow | `.github/workflows/collect.yml` | local-only for now; proposed so real LU data reaches the live site pre-token |
+| 14 | ~~Wire `public_lu.py` into the hourly Actions workflow~~ — done 2026-12-21 | `.github/workflows/collect.yml` | runs hourly; ENTSO-E step skips gracefully until `ENTSOE_TOKEN` secret exists |
 
 ## Revisit triggers
 

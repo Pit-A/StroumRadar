@@ -37,18 +37,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Collect and publish the data branch
-        id: collect
+      - name: Set up data branch checkout
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
-          DEMO: ${{ inputs.demo }}
-          START: ${{ inputs.start }}
-          END: ${{ inputs.end }}
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
-
           REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           if git ls-remote --exit-code --heads "$REPO_URL" data >/dev/null 2>&1; then
             git clone --quiet --depth 1 --branch data "$REPO_URL" store
@@ -62,17 +56,44 @@ jobs:
           git -C store config user.name "stroumradar[bot]"
           git -C store config user.email "stroumradar[bot]@users.noreply.github.com"
 
+      # Runs without any token: Creos open data (LU generation + flows, daily files).
+      - name: Collect data.public.lu (no token needed)
+        continue-on-error: true
+        run: python scripts/collector/public_lu.py --store store --days 2
+
+      # Runs only once the ENTSOE_TOKEN secret exists; skipped gracefully until then.
+      - name: Collect ENTSO-E (prices + neighbours)
+        continue-on-error: true
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+          DEMO: ${{ inputs.demo }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          set -euo pipefail
           ARGS=(--store store)
           if [ "${DEMO}" = "true" ]; then ARGS+=(--demo); fi
           if [ -n "${START}" ]; then ARGS+=(--start "${START}"); fi
           if [ -n "${END}" ]; then ARGS+=(--end "${END}"); fi
-          python scripts/collector/collect.py "${ARGS[@]}"
-
-          if [ "${DEMO}" = "true" ]; then
-            echo "Demo mode: not pushing (synthetic data must never reach the data branch)."
+          if [ "${DEMO}" != "true" ] && [ -z "${ENTSOE_TOKEN}" ]; then
+            echo "ENTSOE_TOKEN secret not set yet — skipping ENTSO-E."
+            echo "data.public.lu data was still collected this run."
             exit 0
           fi
+          python scripts/collector/collect.py "${ARGS[@]}"
 
+      - name: Commit and push data branch
+        id: push
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEMO: ${{ inputs.demo }}
+        run: |
+          set -euo pipefail
+          if [ "${DEMO}" = "true" ]; then
+            echo "Demo mode: not pushing (synthetic data must never reach the data branch)."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           cd store
           git add -A
           if git diff --cached --quiet; then
@@ -87,9 +108,9 @@ jobs:
 
       # Pushes made with GITHUB_TOKEN do NOT trigger other workflows (GitHub
       # security rule), so the site redeploy is dispatched explicitly here.
-      # deploy-pages.yml also has an hourly fallback schedule.
+      # deploy-pages.yml also has an hourly fallback schedule at :35.
       - name: Trigger site redeploy
-        if: steps.collect.outputs.pushed == 'true'
+        if: steps.push.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
