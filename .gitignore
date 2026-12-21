@@ -18,3 +18,7 @@ stroumradar.db
 
 # Secrets — the ENTSO-E token lives here locally, in GitHub Actions secrets on CI
 .env
+
+# Local-only preview artifacts (design preview with demo data, not the real app)
+/preview.html
+/_make_preview.py
