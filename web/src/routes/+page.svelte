@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { getNow, getHistory48h } from '$lib/api';
-  import { formatTime, formatValue } from '$lib/format';
+  import { formatAge, formatTime, formatValue } from '$lib/format';
   import { VERDICT_COLORS } from '$lib/colors';
   import Gauge from '$lib/Gauge.svelte';
   import MixDonut from '$lib/MixDonut.svelte';
@@ -10,8 +10,12 @@
   let now = null;
   let history = null;
   let error = null;
+  let clock = Date.now();
 
   onMount(async () => {
+    // Live clock so data age is computed against the viewer's now,
+    // never baked in at collect time.
+    const timer = setInterval(() => (clock = Date.now()), 30000);
     try {
       const [n, h] = await Promise.all([getNow(), getHistory48h()]);
       now = n;
@@ -19,6 +23,7 @@
     } catch (e) {
       error = e.message;
     }
+    return () => clearInterval(timer);
   });
 
   $: priceSeries = history?.series?.['day_ahead_price__DE-LU__-__-']?.points ?? [];
@@ -66,6 +71,18 @@
           ? 'net importing ' + formatValue(now.trade.net_mw, 0) + ' MW'
           : 'net exporting ' + formatValue(-now.trade.net_mw, 0) + ' MW') +
         (now.trade.flags?.length ? ' · ' + now.trade.flags.join(', ') : '');
+
+  // --- live data age (viewer's clock vs. newest data timestamp) ---
+  $: latestTs = [
+    now?.price?.ts,
+    now?.co2_intensity?.ts,
+    now?.mix?.ts,
+    now?.trade?.ts
+  ]
+    .filter(Boolean)
+    .sort()
+    .pop() ?? null;
+  $: ageMin = latestTs ? Math.max(0, (clock - new Date(latestTs).getTime()) / 60000) : null;
 </script>
 
 <svelte:head>
@@ -165,15 +182,15 @@
         <h2>Data freshness</h2>
         <p class="muted small">
           Snapshots generated {formatTime(now.generated_at)}
-          {#if now.data_age_minutes != null}
-            <br />Latest measurement is {now.data_age_minutes} min old
-          {/if}
+          <br />Latest measurement: <b>{formatAge(ageMin)}</b>
+          {#if latestTs}<br />Data timestamp: {formatTime(latestTs)}{/if}
           {#if now.price}<br />Price at {formatTime(now.price.ts)}{/if}
           {#if now.co2_intensity}<br />Intensity at {formatTime(now.co2_intensity.ts)}{/if}
         </p>
         <p class="muted small">
           Prices are <b>wholesale day-ahead</b> (DE-LU bidding zone) — household bills add grid
-          fees, taxes and VAT, which differ per country.
+          fees, taxes and VAT, which differ per country. Collector runs hourly when GitHub's
+          scheduler fires; sources publish daily to hourly.
         </p>
       </div>
     </section>
