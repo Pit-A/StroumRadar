@@ -1,19 +1,67 @@
 {
-  "price": {
+  "mix": {
     "ts": "2026-12-22T13:00:00Z",
-    "value": 186.35,
+    "total_mw": 143.1,
+    "sources": [
+      {
+        "fuel": "biomass",
+        "mw": 70.2,
+        "share": 49.1
+      },
+      {
+        "fuel": "solar",
+        "mw": 24.9,
+        "share": 17.4
+      },
+      {
+        "fuel": "gas",
+        "mw": 13.0,
+        "share": 9.1
+      },
+      {
+        "fuel": "wind",
+        "mw": 12.4,
+        "share": 8.7
+      },
+      {
+        "fuel": "waste",
+        "mw": 11.5,
+        "share": 8.0
+      },
+      {
+        "fuel": "hydro_run_of_river",
+        "mw": 6.5,
+        "share": 4.5
+      },
+      {
+        "fuel": "hydro_reservoir",
+        "mw": 4.6,
+        "share": 3.2
+      }
+    ]
+  },
+  "trade": {
+    "ts": "2026-12-22T13:45:00Z",
+    "imports_mw": 607.7,
+    "exports_mw": 0.0,
+    "net_mw": 607.7,
+    "flags": [
+      "stale-export-data"
+    ]
+  },
+  "price": {
+    "ts": "2026-12-22T14:00:00Z",
+    "value": 198.67,
     "unit": "EUR/MWh"
   },
   "co2_intensity": {
-    "ts": "2026-12-22T12:45:00Z",
-    "value": 493.1,
+    "ts": "2026-12-22T13:00:00Z",
+    "value": 257.4,
     "unit": "gCO2eq/kWh",
-    "flags": [
-      "partial"
-    ]
+    "flags": []
   },
   "verdict": {
-    "cleanliness": "dirty",
+    "cleanliness": "moderate",
     "price_level": "expensive"
   },
   "thresholds": {
@@ -25,6 +73,6 @@
   },
   "best_hours": [],
   "data_age_minutes": 0,
-  "generated_at": "2026-12-22T13:00:00Z",
+  "generated_at": "2026-12-22T14:00:00Z",
   "demo": false
 }
