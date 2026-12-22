@@ -55,6 +55,24 @@ co2_intensity gCO2eq/kWh.
 - `trade`: physical flows summed per direction; `net_mw` = imports − exports. Nulls are **unknown, not zero**: `no-import-data` / `no-export-data` (no series at all), `stale-*-data` (newest point >1 h old — values up to 24 h old are still included but flagged). Creos publishes export points sparsely, so `stale-export-data` alongside exports ≈ 0 is common.
 - Generation series also get rolling 30-day snapshots: `series/generation__LU__<fuel>__-.json`.
 
+### Dashboard v3 field: `countries` in now.json
+
+```json
+"countries": {
+  "LU": { "price_eur_mwh": 198.7, "price_ts": "...", "co2_g_co2eq_kwh": 257.4, "co2_ts": "..." },
+  "DE": { "...": "..." }, "FR": {}, "BE": {}, "NL": {}
+}
+```
+
+- One entry per map country (LU, DE, FR, BE, NL): latest wholesale price of its
+  bidding zone + latest CO₂ intensity. LU/DE share the DE-LU zone price.
+  LU CO₂ = blended consumption mix; neighbors = domestic generation mix
+  (related but not identical metrics — see methodology.md). Missing values are
+  absent from the entry (UI shows "—"); `co2_flags` carried when present.
+- Map boundaries: Natural Earth 50m, filtered to the 5 countries, committed at
+  `web/src/lib/countries.json` (public domain, ~33 KB); rendered as an SVG
+  choropleth via d3-geo — no tile server, works offline.
+
 ## `GET /data/history-48h.json` — dashboard charts
 
 ```json

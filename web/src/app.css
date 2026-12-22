@@ -159,3 +159,7 @@ footer {
   color: var(--muted);
   font-weight: 600;
 }
+
+.map-card {
+  grid-column: 1 / -1;
+}

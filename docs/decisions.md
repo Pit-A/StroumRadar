@@ -37,7 +37,7 @@
 | 12 | Where Creos publishes Vianden pumped storage (B10) | docs/data-sources.md | not in the daily generation file checked 2026-12-21 |
 | 13 | FR border flows on data.public.lu | `public_lu.py` | not present in resources checked 2026-12-21 (DE/BE only) |
 | 14 | ~~Wire `public_lu.py` into the hourly Actions workflow~~ — done 2026-12-21 | `.github/workflows/collect.yml` | runs hourly; ENTSO-E step skips gracefully until `ENTSOE_TOKEN` secret exists |
-| 15 | Country map (LU/DE/FR/BE/NL): add NL area + FR/BE/NL price zones, country boundaries, MapLibre | config + web | not started; note: NL has **no direct LU interconnection** (only DE/FR/BE) — on the map NL is a price/CO₂ comparison only, not a flow partner |
+| 15 | ~~Country map~~ — done 2026-12-22: NL area + FR/BE/NL price zones added; Natural Earth 50m boundaries (~33 KB) committed; rendered as SVG choropleth via **d3-geo** instead of MapLibre (smaller bundle, no tile server, offline-capable; MapLibre remains an option for pan/zoom later) | config + web | live; NL has no direct LU interconnection — map is a price/CO₂ comparison only; LU-blended vs neighbors-production-mix caveat shown in the UI |
 
 ## Revisit triggers
 

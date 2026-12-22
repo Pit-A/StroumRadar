@@ -14,7 +14,7 @@ from datetime import timedelta
 import store as store_mod
 from store import fmt_ts, list_slugs, load_series, make_slug, slug_parts
 
-SOURCE_AREAS = ("DE", "FR", "BE")  # import sources with their own intensity series
+SOURCE_AREAS = ("DE", "FR", "BE", "NL")  # import sources + map comparison countries
 
 
 def _generation_mix(store, area, start, end):
@@ -189,6 +189,39 @@ def _latest_trade(store, now):
     }
 
 
+COUNTRY_ZONES = {"LU": "DE-LU", "DE": "DE-LU", "FR": "FR", "BE": "BE", "NL": "NL"}
+MAP_COUNTRIES = ("LU", "DE", "FR", "BE", "NL")
+
+
+def _countries_payload(store, now):
+    """Latest price + CO2 per map country, for the comparison map.
+
+    LU and DE share the DE-LU bidding zone (same wholesale price by design).
+    LU's CO2 is the blended consumption mix; neighbors' CO2 is their domestic
+    generation mix — related but not identical metrics (see methodology.md).
+    Missing values are simply absent from the entry (UI shows 'no data').
+    """
+    out = {}
+    for country in MAP_COUNTRIES:
+        entry = {}
+        price_pts = load_series(
+            store, make_slug("day_ahead_price", COUNTRY_ZONES[country]), now - timedelta(days=2), now
+        )
+        if price_pts:
+            ts, v, _ = price_pts[-1]
+            entry["price_eur_mwh"] = v
+            entry["price_ts"] = fmt_ts(ts)
+        co2_pts = load_series(store, make_slug("co2_intensity", country), now - timedelta(days=2), now)
+        if co2_pts:
+            ts, v, flag = co2_pts[-1]
+            entry["co2_g_co2eq_kwh"] = round(v, 1)
+            entry["co2_ts"] = fmt_ts(ts)
+            if flag:
+                entry["co2_flags"] = [flag]
+        out[country] = entry
+    return out
+
+
 def build_payloads(store, thresholds, now):
     """Read the store and build the now.json / history-48h.json payloads."""
     co2_th = thresholds["co2"]
@@ -252,6 +285,7 @@ def build_payloads(store, thresholds, now):
         "now": {
             "mix": _latest_generation_mix(store, now),
             "trade": _latest_trade(store, now),
+            "countries": _countries_payload(store, now),
             "price": (
                 {"ts": fmt_ts(latest_price[0]), "value": latest_price[1], "unit": "EUR/MWh"}
                 if latest_price

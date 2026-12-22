@@ -6,6 +6,7 @@
   import Gauge from '$lib/Gauge.svelte';
   import MixDonut from '$lib/MixDonut.svelte';
   import Sparkline from '$lib/Sparkline.svelte';
+  import CountryMap from '$lib/CountryMap.svelte';
 
   let now = null;
   let history = null;
@@ -144,6 +145,13 @@
           caption={tradeCaption}
           format={(v) => (v == null ? '—' : formatValue(v, 0))}
         />
+      </div>
+    </section>
+
+    <section class="charts-row">
+      <div class="card map-card">
+        <h2>Compare with neighbors</h2>
+        <CountryMap countries={now.countries ?? {}} thresholds={now.thresholds} />
       </div>
     </section>
 
