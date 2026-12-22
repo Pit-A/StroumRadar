@@ -1,67 +1,69 @@
 {
   "mix": {
-    "ts": "2026-12-22T13:00:00Z",
-    "total_mw": 143.1,
+    "ts": "2026-12-22T15:15:00Z",
+    "total_mw": 78.5,
     "sources": [
       {
         "fuel": "biomass",
-        "mw": 70.2,
-        "share": 49.1
-      },
-      {
-        "fuel": "solar",
-        "mw": 24.9,
-        "share": 17.4
+        "mw": 35.4,
+        "share": 45.1
       },
       {
         "fuel": "gas",
-        "mw": 13.0,
-        "share": 9.1
-      },
-      {
-        "fuel": "wind",
-        "mw": 12.4,
-        "share": 8.7
+        "mw": 14.1,
+        "share": 18.0
       },
       {
         "fuel": "waste",
-        "mw": 11.5,
-        "share": 8.0
+        "mw": 11.0,
+        "share": 14.0
+      },
+      {
+        "fuel": "wind",
+        "mw": 6.8,
+        "share": 8.7
       },
       {
         "fuel": "hydro_run_of_river",
-        "mw": 6.5,
-        "share": 4.5
+        "mw": 5.0,
+        "share": 6.4
       },
       {
         "fuel": "hydro_reservoir",
         "mw": 4.6,
-        "share": 3.2
+        "share": 5.9
+      },
+      {
+        "fuel": "solar",
+        "mw": 1.5,
+        "share": 1.9
       }
     ]
   },
   "trade": {
-    "ts": "2026-12-22T13:45:00Z",
-    "imports_mw": 607.7,
+    "ts": "2026-12-22T15:45:00Z",
+    "imports_mw": 604.7,
     "exports_mw": 0.0,
-    "net_mw": 607.7,
+    "net_mw": 604.7,
     "flags": [
       "stale-export-data"
     ]
   },
   "price": {
-    "ts": "2026-12-22T14:00:00Z",
-    "value": 198.67,
+    "ts": "2026-12-22T16:00:00Z",
+    "value": 206.75,
     "unit": "EUR/MWh"
   },
   "co2_intensity": {
-    "ts": "2026-12-22T13:00:00Z",
-    "value": 257.4,
+    "ts": "2026-12-22T15:45:00Z",
+    "value": 532.7,
     "unit": "gCO2eq/kWh",
-    "flags": []
+    "flags": [
+      "partial"
+    ]
   },
   "verdict": {
-    "cleanliness": "moderate",
+    "cleanliness": "dirty",
     "price_level": "expensive"
   },
   "thresholds": {
@@ -73,6 +75,6 @@
   },
   "best_hours": [],
   "data_age_minutes": 0,
-  "generated_at": "2026-12-22T14:00:00Z",
+  "generated_at": "2026-12-22T16:00:00Z",
   "demo": false
 }
