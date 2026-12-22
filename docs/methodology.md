@@ -40,7 +40,14 @@ blended(LU, t) = [ gen(LU,t) × intensity(LU,t) + Σ_src import(src→LU,t) × i
 ## 3. Price
 
 DE-LU day-ahead price (ENTSO-E `A44`), EUR/MWh. One bidding zone → one price for
-Luxembourg; **price ≠ mix** (project notes §2).
+Luxembourg; **price ≠ mix** (project notes §2). The map also collects FR/BE/NL
+bidding-zone prices for comparison.
+
+**Market coupling (verified against real data 2026-12-22):** FR/BE/NL/DE-LU belong
+to the same coupled region — when interconnectors are unconstrained, their
+day-ahead prices are *identical* (observed: all four equal in 57 of 282 shared
+quarter-hours; clearly distinct otherwise, e.g. DE-LU 160.00 vs FR 51.25 €/MWh).
+Identical prices on the map are therefore correct behavior, not a data bug.
 
 ## 4. Traffic-light verdict (placeholder thresholds, `config/thresholds.json`)
 

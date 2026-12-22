@@ -105,7 +105,8 @@
 
 <p class="muted small">
   LU = blended consumption mix (domestic + imports) · neighbors = domestic generation mix ·
-  DE &amp; LU share the DE-LU wholesale price zone · NL has no direct power link to LU.
+  DE &amp; LU share the DE-LU price zone · coupled zones (FR/BE/NL/DE-LU) show identical prices
+  when interconnectors are unconstrained (market coupling) · NL has no direct power link to LU.
   Boundaries: Natural Earth (public domain).
 </p>
 
