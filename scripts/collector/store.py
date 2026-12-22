@@ -23,7 +23,7 @@ UNIT_BY_METRIC = {
 }
 
 # Series that get a rolling 30-day snapshot file for the web app.
-SNAPSHOT_SERIES_PREFIXES = ("day_ahead_price", "co2_intensity", "flow")
+SNAPSHOT_SERIES_PREFIXES = ("day_ahead_price", "co2_intensity", "flow", "generation")
 
 
 def fmt_ts(dt):

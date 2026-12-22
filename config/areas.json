@@ -12,6 +12,9 @@
   "flows": {
     "DE>LU": { "from": "10Y1001A1001A83F", "to": "10YLU-CEGEDEL-NQ" },
     "FR>LU": { "from": "10YFR-RTE------C", "to": "10YLU-CEGEDEL-NQ" },
-    "BE>LU": { "from": "10YBE----------2", "to": "10YLU-CEGEDEL-NQ" }
+    "BE>LU": { "from": "10YBE----------2", "to": "10YLU-CEGEDEL-NQ" },
+    "LU>DE": { "from": "10YLU-CEGEDEL-NQ", "to": "10Y1001A1001A83F" },
+    "LU>FR": { "from": "10YLU-CEGEDEL-NQ", "to": "10YFR-RTE------C" },
+    "LU>BE": { "from": "10YLU-CEGEDEL-NQ", "to": "10YBE----------2" }
   }
 }

@@ -2,6 +2,9 @@
   import { onMount } from 'svelte';
   import { getNow, getHistory48h } from '$lib/api';
   import { formatTime, formatValue } from '$lib/format';
+  import { VERDICT_COLORS } from '$lib/colors';
+  import Gauge from '$lib/Gauge.svelte';
+  import MixDonut from '$lib/MixDonut.svelte';
   import Sparkline from '$lib/Sparkline.svelte';
 
   let now = null;
@@ -18,17 +21,51 @@
     }
   });
 
-  const COLORS = {
-    clean: '#1a7f37',
-    moderate: '#b7791f',
-    dirty: '#c0392b',
-    cheap: '#1a7f37',
-    expensive: '#c0392b',
-    unknown: '#6b7280'
-  };
-
   $: priceSeries = history?.series?.['day_ahead_price__DE-LU__-__-']?.points ?? [];
   $: co2Series = history?.series?.['co2_intensity__LU__-__-']?.points ?? [];
+
+  // --- gauge configuration derived from the snapshot ---
+  $: co2Th = now?.thresholds;
+  $: co2Max = Math.max(600, (now?.co2_intensity?.value ?? 0) * 1.25);
+  $: co2Zones = co2Th
+    ? [
+        { from: 0, to: co2Th.co2_clean_max, color: VERDICT_COLORS.clean },
+        { from: co2Th.co2_clean_max, to: co2Th.co2_moderate_max, color: VERDICT_COLORS.moderate },
+        { from: co2Th.co2_moderate_max, to: co2Max, color: VERDICT_COLORS.dirty }
+      ]
+    : [];
+
+  $: priceCheap = now?.thresholds?.price_cheap_max ?? 60;
+  $: priceExp = now?.thresholds?.price_expensive_min ?? 120;
+  $: priceMax = Math.max(400, priceExp * 2, (now?.price?.value ?? 0) * 1.2);
+  $: priceZones = [
+    { from: -100, to: priceCheap, color: VERDICT_COLORS.cheap },
+    { from: priceCheap, to: priceExp, color: VERDICT_COLORS.moderate },
+    { from: priceExp, to: priceMax, color: VERDICT_COLORS.expensive }
+  ];
+
+  $: tradeAbs = Math.max(
+    1500,
+    Math.abs(now?.trade?.net_mw ?? 0) * 1.3,
+    Math.abs(now?.trade?.imports_mw ?? 0) * 1.2
+  );
+  $: tradeZones = [
+    { from: -tradeAbs, to: -200, color: '#2a9d8f' },
+    { from: -200, to: 200, color: '#adb5bd' },
+    { from: 200, to: tradeAbs, color: '#b7791f' }
+  ];
+
+  $: co2Caption =
+    now?.verdict?.cleanliness +
+    (now?.co2_intensity?.flags?.length ? ' · ' + now.co2_intensity.flags.join(', ') : '');
+  $: tradeCaption = !now?.trade
+    ? 'no flow data'
+    : now.trade.net_mw == null
+      ? (now.trade.flags?.join(', ') ?? 'incomplete data')
+      : (now.trade.net_mw >= 0
+          ? 'net importing ' + formatValue(now.trade.net_mw, 0) + ' MW'
+          : 'net exporting ' + formatValue(-now.trade.net_mw, 0) + ' MW') +
+        (now.trade.flags?.length ? ' · ' + now.trade.flags.join(', ') : '');
 </script>
 
 <svelte:head>
@@ -46,9 +83,7 @@
   {:else if !now}
     <div class="card banner">Loading…</div>
   {:else if now.placeholder}
-    <div class="card banner">
-      {now.message ?? 'Waiting for the first data collection.'}
-    </div>
+    <div class="card banner">{now.message ?? 'Waiting for the first data collection.'}</div>
   {:else}
     {#if now.demo}
       <div class="card banner warn">
@@ -56,63 +91,64 @@
       </div>
     {/if}
 
-    <section class="grid">
+    <section class="gauges">
       <div class="card">
-        <h2>Day-ahead price (DE-LU)</h2>
-        {#if now.price}
-          <p class="big">
-            {formatValue(now.price.value)} <span class="unit">{now.price.unit}</span>
-          </p>
-          <p class="muted small">{formatTime(now.price.ts)}</p>
+        <Gauge
+          value={now.co2_intensity?.value ?? null}
+          min={0}
+          max={co2Max}
+          zones={co2Zones}
+          label="CO₂ intensity · blended"
+          unit="gCO₂eq/kWh"
+          caption={co2Caption}
+          format={(v) => (v == null ? '—' : formatValue(v, 0))}
+        />
+      </div>
+      <div class="card">
+        <Gauge
+          value={now.price?.value ?? null}
+          min={-100}
+          max={priceMax}
+          zones={priceZones}
+          label="Wholesale price · DE-LU zone"
+          unit="€/MWh"
+          caption={now.verdict.price_level + ' · day-ahead wholesale, not the retail bill'}
+          format={(v) => (v == null ? '—' : formatValue(v, 0))}
+        />
+      </div>
+      <div class="card">
+        <Gauge
+          value={now.trade?.net_mw ?? null}
+          min={-tradeAbs}
+          max={tradeAbs}
+          zones={tradeZones}
+          label="Trade balance · net flow"
+          unit="MW"
+          caption={tradeCaption}
+          format={(v) => (v == null ? '—' : formatValue(v, 0))}
+        />
+      </div>
+    </section>
+
+    <section class="charts-row">
+      <div class="card">
+        <h2>Luxembourg generation mix</h2>
+        <MixDonut mix={now.mix} />
+      </div>
+      <div class="card">
+        <h2>Last 48 hours</h2>
+        <div class="chart-block">
+          <h3>Day-ahead price (€/MWh)</h3>
           <Sparkline points={priceSeries} color="#2563eb" />
-        {:else}
-          <p class="muted">No price data yet.</p>
-        {/if}
-      </div>
-
-      <div class="card">
-        <h2>CO₂ intensity (blended)</h2>
-        {#if now.co2_intensity}
-          <p class="big">
-            {formatValue(now.co2_intensity.value)}
-            <span class="unit">{now.co2_intensity.unit}</span>
-          </p>
-          <p class="muted small">
-            {formatTime(now.co2_intensity.ts)}
-            {#if now.co2_intensity.flags?.length}
-              · flagged: {now.co2_intensity.flags.join(', ')}
-            {/if}
-          </p>
+        </div>
+        <div class="chart-block">
+          <h3>CO₂ intensity blended (gCO₂eq/kWh)</h3>
           <Sparkline points={co2Series} color="#0b5d3b" />
-        {:else}
-          <p class="muted">No intensity data yet.</p>
-        {/if}
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <h2>Verdict</h2>
-        <p>
-          <span
-            class="badge"
-            style="background: {COLORS[now.verdict.cleanliness] ?? COLORS.unknown}"
-          >
-            {now.verdict.cleanliness}
-          </span>
-          <span
-            class="badge"
-            style="background: {COLORS[now.verdict.price_level] ?? COLORS.unknown}"
-          >
-            {now.verdict.price_level}
-          </span>
-        </p>
-        {#if now.thresholds}
-          <p class="muted small">
-            clean ≤ {now.thresholds.co2_clean_max} gCO₂/kWh · cheap ≤ {formatValue(now.thresholds.price_cheap_max)} €/MWh
-            ({now.thresholds.price_basis})
-          </p>
-        {/if}
-      </div>
-
+    <section class="charts-row">
       <div class="card">
         <h2>Best hours ahead</h2>
         {#if now.best_hours?.length}
@@ -125,14 +161,22 @@
           <p class="muted">No cheap hours in the next 24 h (or no forward prices yet).</p>
         {/if}
       </div>
+      <div class="card">
+        <h2>Data freshness</h2>
+        <p class="muted small">
+          Snapshots generated {formatTime(now.generated_at)}
+          {#if now.data_age_minutes != null}
+            <br />Latest measurement is {now.data_age_minutes} min old
+          {/if}
+          {#if now.price}<br />Price at {formatTime(now.price.ts)}{/if}
+          {#if now.co2_intensity}<br />Intensity at {formatTime(now.co2_intensity.ts)}{/if}
+        </p>
+        <p class="muted small">
+          Prices are <b>wholesale day-ahead</b> (DE-LU bidding zone) — household bills add grid
+          fees, taxes and VAT, which differ per country.
+        </p>
+      </div>
     </section>
-
-    <p class="muted small">
-      Snapshots generated {formatTime(now.generated_at)}
-      {#if now.data_age_minutes != null}
-        · latest measurement is {now.data_age_minutes} min old
-      {/if}
-    </p>
   {/if}
 </main>
 

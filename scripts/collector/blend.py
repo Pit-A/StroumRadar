@@ -108,6 +108,87 @@ def compute_derived_records(store, factors, start, end):
     return records
 
 
+def _latest_generation_mix(store, now):
+    """Latest LU generation by fuel -> mix payload for now.json (or None).
+
+    Fuels may come from different sources/resolutions (ENTSO-E hourly,
+    data.public.lu 15-min) under the same slugs; each fuel contributes its
+    latest point within 1 h of the newest timestamp.
+    """
+    start = now - timedelta(hours=48)
+    per_fuel = {}
+    for slug in list_slugs(store):
+        parts = slug_parts(slug)
+        if parts["metric"] == "generation" and parts["entity"] == "LU" and parts["fuel"]:
+            pts = load_series(store, slug, start, now)
+            if pts:
+                per_fuel[parts["fuel"]] = pts[-1]  # (ts, value, flag)
+    if not per_fuel:
+        return None
+    ts = max(p[0] for p in per_fuel.values())
+    sources, total = [], 0.0
+    for fuel, (fts, v, _flag) in per_fuel.items():
+        if abs((ts - fts).total_seconds()) <= 3600:
+            sources.append({"fuel": fuel, "mw": round(v, 1)})
+            total += v
+    if not sources or total <= 0:
+        return None
+    for s in sources:
+        s["share"] = round(s["mw"] / total * 100, 1)
+    sources.sort(key=lambda s: -s["mw"])
+    return {"ts": fmt_ts(ts), "total_mw": round(total, 1), "sources": sources}
+
+
+def _latest_trade(store, now):
+    """Latest cross-border flows -> trade payload with honest nulls.
+
+    imports = sum of flows into LU ('X>LU'), exports = sum of flows out of LU
+    ('LU>X'). If no export-direction series exists at all, exports/net are
+    null (unknown, not zero) and flagged — e.g. ENTSO-E-only stores.
+    """
+    start = now - timedelta(hours=48)
+    directions = {}
+    for slug in list_slugs(store):
+        parts = slug_parts(slug)
+        if parts["metric"] == "flow" and parts["direction"]:
+            pts = load_series(store, slug, start, now)
+            if pts:
+                directions[parts["direction"]] = pts[-1]  # (ts, value, flag)
+    if not directions:
+        return None
+    ts = max(p[0] for p in directions.values())
+
+    def age_hours(d):
+        return abs((ts - directions[d][0]).total_seconds()) / 3600
+
+    import_dirs = [d for d in directions if d.endswith(">LU")]
+    export_dirs = [d for d in directions if d.startswith("LU>")]
+    # Include points up to 24 h old (Creos publishes export points sparsely,
+    # sometimes only zeros), but flag anything whose newest point is >1 h old
+    # so the UI can show the caveat next to the number.
+    recent_imports = [d for d in import_dirs if age_hours(d) <= 24]
+    recent_exports = [d for d in export_dirs if age_hours(d) <= 24]
+    flags = []
+    if not import_dirs:
+        flags.append("no-import-data")
+    elif not any(age_hours(d) <= 1 for d in import_dirs):
+        flags.append("stale-import-data")
+    if not export_dirs:
+        flags.append("no-export-data")
+    elif not any(age_hours(d) <= 1 for d in export_dirs):
+        flags.append("stale-export-data")
+    imports = sum(directions[d][1] for d in recent_imports) if recent_imports else None
+    exports = sum(directions[d][1] for d in recent_exports) if recent_exports else None
+    net = round(imports - exports, 1) if imports is not None and exports is not None else None
+    return {
+        "ts": fmt_ts(ts),
+        "imports_mw": round(imports, 1) if imports is not None else None,
+        "exports_mw": round(exports, 1) if exports is not None else None,
+        "net_mw": net,
+        "flags": flags,
+    }
+
+
 def build_payloads(store, thresholds, now):
     """Read the store and build the now.json / history-48h.json payloads."""
     co2_th = thresholds["co2"]
@@ -169,6 +250,8 @@ def build_payloads(store, thresholds, now):
 
     return {
         "now": {
+            "mix": _latest_generation_mix(store, now),
+            "trade": _latest_trade(store, now),
             "price": (
                 {"ts": fmt_ts(latest_price[0]), "value": latest_price[1], "unit": "EUR/MWh"}
                 if latest_price

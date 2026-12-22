@@ -5,8 +5,10 @@ Independent project — not affiliated with Creos, StroumMonitor, the NZZ or ele
 
 Full background, methodology discussion and roadmap: [docs/PROJECT-NOTES.md](docs/PROJECT-NOTES.md).
 
-**Status: scaffold.** The €0 GitHub pipeline is built and verified end-to-end in
-demo mode (synthetic data). Real data needs your free ENTSO-E token (see Setup).
+**Status: live with real data.** The pipeline runs hourly on GitHub (Creos
+open data + ENTSO-E); dashboard v2 (NZZ-style gauges for CO₂ / wholesale price /
+trade balance, LU mix donut, 48 h charts) is deployed. Country map pending —
+see [docs/decisions.md](docs/decisions.md).
 
 ## The €0 architecture
 

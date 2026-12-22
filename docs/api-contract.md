@@ -36,6 +36,25 @@ co2_intensity gCO2eq/kWh.
 - `demo: true` = synthetic data (demo runs never push, so never on the public site)
 - `price` / `co2_intensity` may be `null` when no data exists yet
 
+### Dashboard v2 fields: `mix` and `trade` in now.json
+
+```json
+"mix": {
+  "ts": "2026-12-22T12:15:00Z",
+  "total_mw": 115.0,
+  "sources": [{ "fuel": "biomass", "mw": 35.2, "share": 30.6 }]
+},
+"trade": {
+  "ts": "2026-12-22T13:45:00Z",
+  "imports_mw": 572.3, "exports_mw": 0.0, "net_mw": 572.3,
+  "flags": ["stale-export-data"]
+}
+```
+
+- `mix`: latest LU **domestic** generation by fuel (MW + share of the domestic total). Imports not included. `null` when no generation data exists.
+- `trade`: physical flows summed per direction; `net_mw` = imports − exports. Nulls are **unknown, not zero**: `no-import-data` / `no-export-data` (no series at all), `stale-*-data` (newest point >1 h old — values up to 24 h old are still included but flagged). Creos publishes export points sparsely, so `stale-export-data` alongside exports ≈ 0 is common.
+- Generation series also get rolling 30-day snapshots: `series/generation__LU__<fuel>__-.json`.
+
 ## `GET /data/history-48h.json` — dashboard charts
 
 ```json

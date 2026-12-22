@@ -133,3 +133,29 @@ footer {
   font-size: 0.75rem;
   padding: 1.5rem 1rem 2rem;
 }
+
+/* Dashboard v2: gauges + mix + charts */
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.chart-block {
+  margin-bottom: 0.75rem;
+}
+
+.chart-block h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
