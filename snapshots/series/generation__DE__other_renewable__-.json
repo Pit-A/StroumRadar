@@ -2,7 +2,7 @@
   "slug": "generation__DE__other_renewable__-",
   "metric": "generation",
   "unit": "MW",
-  "generated_at": "2026-12-24T17:00:00Z",
+  "generated_at": "2026-12-24T22:00:00Z",
   "points": [
     {
       "ts": "2026-12-20T13:00:00Z",
@@ -70,6 +70,10 @@
     },
     {
       "ts": "2026-12-22T17:00:00Z",
+      "v": 76.049
+    },
+    {
+      "ts": "2026-12-22T22:00:00Z",
       "v": 76.049
     },
     {
