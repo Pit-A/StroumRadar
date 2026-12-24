@@ -2,7 +2,7 @@
   "slug": "day_ahead_price__BE__-__-",
   "metric": "day_ahead_price",
   "unit": "EUR/MWh",
-  "generated_at": "2026-12-24T10:00:00Z",
+  "generated_at": "2026-12-24T17:00:00Z",
   "points": [
     {
       "ts": "2026-12-19T23:00:00Z",

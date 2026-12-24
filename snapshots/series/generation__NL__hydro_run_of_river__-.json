@@ -2,7 +2,7 @@
   "slug": "generation__NL__hydro_run_of_river__-",
   "metric": "generation",
   "unit": "MW",
-  "generated_at": "2026-12-24T10:00:00Z",
+  "generated_at": "2026-12-24T17:00:00Z",
   "points": [
     {
       "ts": "2026-12-20T17:00:00Z",
@@ -30,6 +30,10 @@
     },
     {
       "ts": "2026-12-22T08:00:00Z",
+      "v": 0.0
+    },
+    {
+      "ts": "2026-12-22T17:00:00Z",
       "v": 0.0
     }
   ]
