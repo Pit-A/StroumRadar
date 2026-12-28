@@ -1,37 +1,37 @@
 {
   "mix": {
-    "ts": "2026-12-27T22:15:00Z",
-    "total_mw": 247.9,
+    "ts": "2026-12-28T04:30:00Z",
+    "total_mw": 262.2,
     "sources": [
       {
         "fuel": "wind",
-        "mw": 156.6,
-        "share": 63.2
+        "mw": 180.0,
+        "share": 68.7
       },
       {
         "fuel": "biomass",
-        "mw": 67.8,
-        "share": 27.3
+        "mw": 59.9,
+        "share": 22.8
       },
       {
         "fuel": "waste",
-        "mw": 11.4,
-        "share": 4.6
+        "mw": 11.7,
+        "share": 4.5
       },
       {
         "fuel": "hydro_run_of_river",
-        "mw": 7.7,
-        "share": 3.1
+        "mw": 5.0,
+        "share": 1.9
       },
       {
         "fuel": "hydro_reservoir",
-        "mw": 4.5,
-        "share": 1.8
+        "mw": 4.4,
+        "share": 1.7
       },
       {
         "fuel": "gas",
-        "mw": 0.0,
-        "share": 0.0
+        "mw": 1.2,
+        "share": 0.5
       },
       {
         "fuel": "solar",
@@ -41,75 +41,98 @@
     ]
   },
   "trade": {
-    "ts": "2026-12-27T22:45:00Z",
-    "imports_mw": 238.6,
-    "exports_mw": 0.0,
-    "net_mw": 238.6,
-    "flags": [
-      "stale-export-data"
-    ]
+    "ts": "2026-12-28T04:45:00Z",
+    "imports_mw": 229.9,
+    "exports_mw": 14.1,
+    "net_mw": 215.7,
+    "flags": []
   },
   "countries": {
     "LU": {
-      "price_eur_mwh": 5.3,
-      "price_ts": "2026-12-27T22:45:00Z",
-      "co2_g_co2eq_kwh": 490.0,
-      "co2_ts": "2026-12-27T22:45:00Z",
+      "price_eur_mwh": 0.0,
+      "price_ts": "2026-12-28T05:00:00Z",
+      "co2_g_co2eq_kwh": 77.5,
+      "co2_ts": "2026-12-28T04:30:00Z",
       "co2_flags": [
         "partial"
       ]
     },
     "DE": {
-      "price_eur_mwh": 5.3,
-      "price_ts": "2026-12-27T22:45:00Z",
+      "price_eur_mwh": 0.0,
+      "price_ts": "2026-12-28T05:00:00Z",
       "co2_g_co2eq_kwh": 490.0,
-      "co2_ts": "2026-12-27T22:45:00Z"
+      "co2_ts": "2026-12-28T04:45:00Z"
     },
     "FR": {
-      "price_eur_mwh": 14.25,
-      "price_ts": "2026-12-27T22:45:00Z",
-      "co2_g_co2eq_kwh": 25.3,
-      "co2_ts": "2026-12-27T22:45:00Z"
+      "price_eur_mwh": 14.16,
+      "price_ts": "2026-12-28T05:00:00Z",
+      "co2_g_co2eq_kwh": 24.9,
+      "co2_ts": "2026-12-28T04:45:00Z"
     },
     "BE": {
-      "price_eur_mwh": 11.93,
-      "price_ts": "2026-12-27T22:45:00Z",
-      "co2_g_co2eq_kwh": 43.2,
-      "co2_ts": "2026-12-27T22:00:00Z"
+      "price_eur_mwh": 8.89,
+      "price_ts": "2026-12-28T05:00:00Z",
+      "co2_g_co2eq_kwh": 48.3,
+      "co2_ts": "2026-12-28T04:00:00Z"
     },
     "NL": {
-      "price_eur_mwh": 11.72,
-      "price_ts": "2026-12-27T22:45:00Z",
-      "co2_g_co2eq_kwh": 98.2,
-      "co2_ts": "2026-12-27T22:45:00Z"
+      "price_eur_mwh": 5.9,
+      "price_ts": "2026-12-28T05:00:00Z",
+      "co2_g_co2eq_kwh": 102.9,
+      "co2_ts": "2026-12-28T04:45:00Z"
     }
   },
   "price": {
-    "ts": "2026-12-27T22:45:00Z",
-    "value": 5.3,
+    "ts": "2026-12-28T05:00:00Z",
+    "value": 0.0,
     "unit": "EUR/MWh"
   },
   "co2_intensity": {
-    "ts": "2026-12-27T22:45:00Z",
-    "value": 490.0,
+    "ts": "2026-12-28T04:30:00Z",
+    "value": 77.5,
     "unit": "gCO2eq/kWh",
     "flags": [
       "partial"
     ]
   },
   "verdict": {
-    "cleanliness": "dirty",
+    "cleanliness": "clean",
     "price_level": "cheap"
   },
   "thresholds": {
     "co2_clean_max": 100,
     "co2_moderate_max": 300,
-    "price_basis": "percentiles p33/p67 of the trailing 768 hourly DE-LU day-ahead prices",
-    "price_cheap_max": 102.63,
-    "price_expensive_min": 161.44
+    "price_basis": "percentiles p33/p67 of the trailing 793 hourly DE-LU day-ahead prices",
+    "price_cheap_max": 98.58,
+    "price_expensive_min": 160.0
   },
-  "best_hours": [],
-  "data_age_minutes": 15,
-  "generated_at": "2026-12-27T23:00:00Z",
+  "best_hours": [
+    {
+      "ts": "2026-12-28T05:15:00Z",
+      "price_eur_mwh": 0.26
+    },
+    {
+      "ts": "2026-12-28T05:30:00Z",
+      "price_eur_mwh": 1.73
+    },
+    {
+      "ts": "2026-12-28T05:45:00Z",
+      "price_eur_mwh": 2.79
+    },
+    {
+      "ts": "2026-12-28T06:00:00Z",
+      "price_eur_mwh": 2.32
+    },
+    {
+      "ts": "2026-12-28T06:15:00Z",
+      "price_eur_mwh": 5.09
+    },
+    {
+      "ts": "2026-12-28T06:30:00Z",
+      "price_eur_mwh": 7.43
+    }
+  ],
+  "data_age_minutes": 0,
+  "generated_at": "2026-12-28T05:00:00Z",
   "demo": false
 }
