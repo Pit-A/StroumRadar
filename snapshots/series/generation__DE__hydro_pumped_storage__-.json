@@ -2,7 +2,7 @@
   "slug": "generation__DE__hydro_pumped_storage__-",
   "metric": "generation",
   "unit": "MW",
-  "generated_at": "2026-12-30T11:00:00Z",
+  "generated_at": "2026-12-30T22:00:00Z",
   "points": [
     {
       "ts": "2026-12-20T13:00:00Z",
