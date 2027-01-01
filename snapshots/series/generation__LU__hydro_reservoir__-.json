@@ -2,7 +2,7 @@
   "slug": "generation__LU__hydro_reservoir__-",
   "metric": "generation",
   "unit": "MW",
-  "generated_at": "2027-01-01T12:00:00Z",
+  "generated_at": "2027-01-01T20:00:00Z",
   "points": [
     {
       "ts": "2026-12-18T23:00:00Z",
@@ -3314,6 +3314,10 @@
     },
     {
       "ts": "2026-12-30T19:15:00Z",
+      "v": 4.46
+    },
+    {
+      "ts": "2026-12-30T20:00:00Z",
       "v": 4.46
     },
     {
