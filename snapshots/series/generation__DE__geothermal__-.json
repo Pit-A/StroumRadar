@@ -2,7 +2,7 @@
   "slug": "generation__DE__geothermal__-",
   "metric": "generation",
   "unit": "MW",
-  "generated_at": "2027-01-01T20:00:00Z",
+  "generated_at": "2027-01-02T01:00:00Z",
   "points": [
     {
       "ts": "2026-12-20T13:00:00Z",
@@ -166,6 +166,10 @@
     },
     {
       "ts": "2026-12-30T20:00:00Z",
+      "v": 19.0
+    },
+    {
+      "ts": "2026-12-31T01:00:00Z",
       "v": 19.0
     }
   ]
